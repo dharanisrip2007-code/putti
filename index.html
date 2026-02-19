@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        h1 {
+            background-color: #1e90ff;
+            color: white;
+            padding: 15px;
+        }
+        .sports-container {
+            margin-top: 20px;
+        }
+        .sport-card {
+            background: white;
+            padding: 15px;
+            margin: 10px auto;
+            width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 8px 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 Welcome to Sports Hub</h1>
+
+    <div class="sports-container" id="sportsList">
+        <!-- Sports will load here -->
+    </div>
+
+    <button onclick="loadSports()">Load Sports</button>
+
+    <script>
+        function loadSports() {
+            fetch('/getsports')
+                .then(response => response.json())
+                .then(data => {
+                    let container = document.getElementById("sportsList");
+                    container.innerHTML = "";
+
+                    data.forEach(sport => {
+                        container.innerHTML += `
+                            <div class="sport-card">
+                                <h3>${sport.name}</h3>
+                                <p>Players: ${sport.players}</p>
+                            </div>
+                        `;
+                    });
+                });
+        }
+    </script>
+
+</body>
+</html>
